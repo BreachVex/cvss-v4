@@ -21,7 +21,7 @@ Your job is to choose the metric values. The engine computes the score. **Never 
 With the `score_cvss_v4` MCP tool if it is available. Otherwise:
 
 ```sh
-npx -y github:BreachVex/cvss-v4 --json "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+npx -y --allow-git=all github:BreachVex/cvss-v4 --json "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
 ```
 
 An invalid vector is refused with the reason. Fix the vector, do not work around the error. If neither way works, give the vector and say that the score was not computed.

@@ -9,10 +9,10 @@ This is the scoring code behind the free [CVSS v4.0 calculator](https://breachve
 ## Install
 
 ```sh
-npm install github:BreachVex/cvss-v4
+npm install --allow-git=all github:BreachVex/cvss-v4
 ```
 
-The package is not on the npm registry yet. Until this page says otherwise, a package with this name there is not ours.
+The package is not on the npm registry yet, so npm 12 needs `--allow-git=all` to install it from GitHub. Until this page says otherwise, a package with this name there is not ours.
 
 ## Use
 
@@ -32,7 +32,7 @@ Base, threat, environmental and supplemental metrics are supported. Supplemental
 ## Command line
 
 ```sh
-npx -y github:BreachVex/cvss-v4 "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
+npx -y --allow-git=all github:BreachVex/cvss-v4 "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N"
 # 9.3 Critical CVSS-B CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
 ```
 
@@ -45,7 +45,7 @@ A language model can choose CVSS metrics, but it should not guess the score. Giv
 **MCP server.** One read-only tool, `score_cvss_v4`, over standard input and output. In Claude Code:
 
 ```sh
-claude mcp add cvss-v4 -- npx -y github:BreachVex/cvss-v4 mcp
+claude mcp add cvss-v4 -- npx -y --allow-git=all github:BreachVex/cvss-v4 mcp
 ```
 
 In any other MCP client:
@@ -53,7 +53,7 @@ In any other MCP client:
 ```json
 {
   "mcpServers": {
-    "cvss-v4": { "command": "npx", "args": ["-y", "github:BreachVex/cvss-v4", "mcp"] }
+    "cvss-v4": { "command": "npx", "args": ["-y", "--allow-git=all", "github:BreachVex/cvss-v4", "mcp"] }
   }
 }
 ```
