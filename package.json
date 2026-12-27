@@ -1,0 +1,58 @@
+{
+  "name": "@breachvex/cvss-v4",
+  "version": "1.0.0",
+  "description": "CVSS v4.0 scoring for TypeScript, the command line and AI agents (MCP). Zero dependencies, checked against the official engine.",
+  "keywords": [
+    "cvss",
+    "cvss4",
+    "cvss-v4",
+    "vulnerability",
+    "severity",
+    "security",
+    "first",
+    "mcp",
+    "mcp-server",
+    "agent-skill"
+  ],
+  "license": "BSD-2-Clause",
+  "author": "BreachVex (https://breachvex.com)",
+  "homepage": "https://breachvex.com/tools/cvss-calculator",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/BreachVex/cvss-v4.git"
+  },
+  "bugs": "https://github.com/BreachVex/cvss-v4/issues",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist",
+    "skills"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "bin": {
+    "cvss-v4": "dist/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "verify": "node scripts/verify.mjs",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm test && npm run verify"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^7.0.0"
+  }
+}
